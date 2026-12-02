@@ -25,3 +25,6 @@ python -m flask --app app run
 
 実況の横に小さく表示する累積ポイントは、`app.py` の
 `app.config["SHOW_BATTLE_POINTS"]` を `False` に変更すると非表示になります。
+
+実況文は [data/commentary.json](data/commentary.json)、画面と素材の草案は
+[UIコンセプト](docs/design/ui_concept.md) と [素材ガイドライン](docs/design/asset_guidelines.md) にあります。
