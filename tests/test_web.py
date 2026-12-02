@@ -1,5 +1,6 @@
 """既存の対戦判定とFlask画面の接続を検証する。"""
 
+import re
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -23,16 +24,25 @@ class ArenaTests(TestCase):
         for element in ("炎", "水", "風"):
             self.assertIn(f'<option value="{element}"', page)
 
-        with patch("game.battle.randbits", return_value=42):
+        with patch("game.battle.randbits", return_value=42), patch.dict(app.config, SHOW_BATTLE_POINTS=False):
             response = self.client.post("/", data=self.inputs)
         self.assertEqual(response.status_code, 200)
         page = response.get_data(as_text=True)
-        self.assertIn("対戦開始！", page)
-        self.assertIn("1Pの水属性は、相手の炎属性に有利だ！", page)
-        self.assertIn("1Pが相手の直接攻撃を反射した！", page)
+        self.assertIn("直接攻撃", page)
+        self.assertIn("反射", page)
         self.assertIn('id="verdict" tabindex="-1">1Pの勝利', page)
         self.assertNotIn("得点", page)
-        self.assertNotIn("1点", page)
+        self.assertNotIn("commentary-points", page)
+        self.assertNotIn(" point", page)
+
+    def test_points_are_inline_and_disabling_them_preserves_the_verdict(self) -> None:
+        with patch("game.battle.randbits", return_value=42):
+            enabled = self.client.post("/", data=self.inputs).get_data(as_text=True)
+            with patch.dict(app.config, SHOW_BATTLE_POINTS=False):
+                disabled = self.client.post("/", data=self.inputs).get_data(as_text=True)
+        self.assertEqual(enabled.count('class="commentary-points"'), enabled.count("<li>"))
+        self.assertRegex(enabled, r'<li>[^<]+<small class="commentary-points">（1P:1 point 2P:1 point）</small></li>')
+        self.assertEqual(re.sub(r'<small class="commentary-points">[^<]+</small>', "", enabled), disabled)
 
     def test_invalid_input_renders_errors_and_keeps_the_other_weapon(self) -> None:
         cases = (
@@ -78,8 +88,9 @@ class ArenaTests(TestCase):
                     **self.inputs, "1P_ability": explosive, "2P_ability": second,
                 })
                 page = response.get_data(as_text=True)
-                self.assertIn("1Pは強すぎる能力に耐えきれず、爆散した！", page)
-                self.assertEqual("2Pは強すぎる能力に耐えきれず、爆散した！" in page, second == explosive)
+                self.assertEqual(page.count("爆散"), 2 if second == explosive else 1)
+                self.assertIn("（1P:― 2P:―）", page)
+                self.assertNotIn(" point", page)
                 self.assertIn(f'id="verdict" tabindex="-1">{verdict}', page)
 
     def test_normal_draw_and_each_special_event(self) -> None:

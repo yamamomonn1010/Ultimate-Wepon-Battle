@@ -20,3 +20,8 @@ python -m flask --app app run
 「次へ」で実況を進め、「実況をスキップ」で結果まで進めます。
 
 テストは `python -m unittest discover -s tests -v` で実行できます。
+
+### 試遊用の累積ポイント
+
+実況の横に小さく表示する累積ポイントは、`app.py` の
+`app.config["SHOW_BATTLE_POINTS"]` を `False` に変更すると非表示になります。

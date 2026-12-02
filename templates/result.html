@@ -21,7 +21,15 @@
     <h2 id="commentary-title">戦闘実況</h2>
     <ol id="commentary" aria-live="polite" aria-relevant="additions text">
       {% for line in commentary %}
-      <li>{{ line }}</li>
+      <li>{{ line.text }}{%- if show_battle_points -%}
+        <small class="commentary-points">
+          {%- if line.points is none -%}
+            （1P:― 2P:―）
+          {%- else -%}
+            （1P:{{ line.points[0] }} point 2P:{{ line.points[1] }} point）
+          {%- endif -%}
+        </small>
+      {%- endif -%}</li>
       {% endfor %}
     </ol>
     <div id="playback" class="actions" hidden>

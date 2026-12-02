@@ -1,0 +1,77 @@
+{
+  "opening": [
+    "さあ、対戦開始！！",
+    "両者、構えはいいか？ 対戦開始！",
+    "お待たせしました。試合開始です！"
+  ],
+  "attribute_advantage": [
+    "{player}の{element}属性は、相手の{opponent_element}属性に有利だ！",
+    "{element}属性は{opponent_element}属性に強い！ 属性では{player}が優勢。",
+    "属性の相性は{player}寄り。{element}は{opponent_element}に強い！"
+  ],
+  "attribute_even": [
+    "属性の相性は互角だ！",
+    "属性ではどちらも譲らない。",
+    "属性だけでは優劣がつかない！"
+  ],
+  "ability_matchup": [
+    "相手の直接攻撃には、{player}の反射が有利だ！",
+    "直接攻撃に反射は相性抜群。{player}に分がある！",
+    "相手は直接攻撃。{player}の反射がものを言う！"
+  ],
+  "ability_luck": [
+    "{player}の特殊能力が幸運を引き寄せる！",
+    "能力の運補正が{player}の追い風に！",
+    "{player}には運を味方につける能力がある！"
+  ],
+  "weapon_luck": [
+    "{player}の武器が、生まれ持った運を発揮！",
+    "武器そのものの運は{player}の味方だ！",
+    "{player}の武器には、持ち前の幸運が備わっている！"
+  ],
+  "match_luck": [
+    "この試合では{player}に幸運が訪れた！",
+    "{player}にツキが回ってきた！",
+    "今回の運は{player}にも巡ってきた！"
+  ],
+  "penalty": [
+    "{factor}が{player}には逆風だ。",
+    "{player}には{factor}で不利がついた。",
+    "{factor}では{player}が一歩後退。"
+  ],
+  "close": [
+    "わずかな差で決着だ！",
+    "最後まできわどい勝負だった。",
+    "差はほんのわずか。紙一重の決着！"
+  ],
+  "comeback": [
+    "{cause}が明暗を分けた！ {player}が逆転だ！",
+    "{player}は{cause}を味方につけて逆転！",
+    "不利だった{player}が、{cause}で形勢をひっくり返した！"
+  ],
+  "caught_up": [
+    "{player}が{cause}で差を埋め、引き分けに持ち込んだ！",
+    "{cause}が{player}の追い風となり、差がなくなった！",
+    "{player}は{cause}に助けられ、引き分けまで追いついた！"
+  ],
+  "event_draw": [
+    "{event} これにより勝負は引き分けに！",
+    "{event} まさかの引き分けだ！",
+    "{event} このハプニングで、勝者なし！"
+  ],
+  "explosion": [
+    "{player}は強すぎる能力に耐えきれず、爆散した！",
+    "{weapon}の能力は手に余った！ {player}、爆散！",
+    "規格外の能力に{player}が耐えられない！ 開幕で爆散だ！"
+  ],
+  "victory": [
+    "勝者は{player}、武器は「{weapon}」！",
+    "決着！ {player}の勝利だ！",
+    "この勝負を制したのは{player}！"
+  ],
+  "draw": [
+    "決着は引き分け！",
+    "勝者なし。引き分けです！",
+    "この勝負、引き分け！"
+  ]
+}
