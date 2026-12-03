@@ -17,6 +17,10 @@ FIELDS = {
     "attribute_advantage": {"player", "element", "opponent_element"},
     "attribute_even": set(),
     "ability_matchup": {"player"},
+    "reflection_limited": {"player"},
+    "counter_repeated": {"player"},
+    "counter_heavy": {"player"},
+    "counter_passive": {"player"},
     "ability_luck": {"player"},
     "weapon_luck": {"player"},
     "match_luck": {"player"},
@@ -106,12 +110,10 @@ def battle_commentary(
             elif score.attribute_points < 0:
                 add("penalty", player=PLAYERS[index], factor="属性相性")
 
-        for index, score in enumerate(result.scores):
+        for index, (score, matchup) in enumerate(zip(result.scores, result.ability_matchups)):
             points[index] += score.ability_matchup_points
-            if score.ability_matchup_points > 0:
-                add("ability_matchup", player=PLAYERS[index])
-            elif score.ability_matchup_points < 0:
-                add("penalty", player=PLAYERS[index], factor="能力相性")
+            if matchup is not None:
+                add(matchup.category, player=PLAYERS[index])
         before_luck = outcome_from_points(*points)
 
         for category, factor in LUCK_STAGES:

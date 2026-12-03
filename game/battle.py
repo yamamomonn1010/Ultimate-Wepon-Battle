@@ -11,6 +11,7 @@ from unicodedata import normalize
 
 from game.abilities import AbilityAnalysis, analyze_ability
 from game.events import EventRule, load_event_rules, select_event
+from game.matchups import AbilityMatchup, evaluate_ability_matchup, load_matchup_points
 
 
 Outcome = Literal["1P", "2P", "引き分け"]
@@ -83,13 +84,13 @@ class BattleResult:
     adjusted_scores: tuple[ScoreBreakdown, ScoreBreakdown] | None = None
     event_id: str | None = None
     seed: int | None = None
+    ability_matchups: tuple[AbilityMatchup | None, AbilityMatchup | None] = (None, None)
 
 
 def score_ability_matchup(ability: AbilityAnalysis, opponent: AbilityAnalysis) -> int:
-    """自分の主効果と相手のタグだけを照合する。"""
-    if ability.main_effect == "反射" and "直接攻撃" in opponent.tags:
-        return 1
-    return 0
+    """相性の点数だけを返す。判定の詳細は evaluate_ability_matchup を使う。"""
+    matchup = evaluate_ability_matchup(ability, opponent, load_matchup_points())
+    return matchup.points if matchup is not None else 0
 
 
 def score_weapon_luck(name: str) -> int:
@@ -137,6 +138,11 @@ def resolve_battle(
     event_random = Random(f"{seed}:event")
     reasons = []
     scores = []
+    matchup_points_config = load_matchup_points()
+    matchups = (
+        evaluate_ability_matchup(abilities[0], abilities[1], matchup_points_config),
+        evaluate_ability_matchup(abilities[1], abilities[0], matchup_points_config),
+    )
     # 双方を加点前の能力解析結果から評価する。得点は相手の評価に使わない。
     for index, (weapon, opponent) in enumerate(((first, second), (second, first))):
         attribute_points = 0
@@ -144,15 +150,16 @@ def resolve_battle(
             attribute_points = ATTRIBUTE_ADVANTAGE_POINTS
             reasons.append(f"{index + 1}Pの{weapon.element}は相手の{opponent.element}に有利。")
 
-        matchup_points = score_ability_matchup(abilities[index], abilities[1 - index])
-        if matchup_points:
-            reasons.append(f"{index + 1}Pが相手の直接攻撃を反射し、相性で1点を獲得。")
+        ability = abilities[index]
+        matchup = matchups[index]
+        if matchup is not None:
+            reasons.append(f"{index + 1}P: {matchup.reason}")
         scores.append(ScoreBreakdown(
             attribute_points,
             ABILITY_BASE_POINTS,
-            matchup_points,
+            matchup.points if matchup is not None else 0,
             weapon_luck_points=score_weapon_luck(weapon.name),
-            ability_luck_points=int(abilities[index].main_effect == "運操作"),
+            ability_luck_points=int(ability.has_effect("運操作")),
             match_luck_points=luck_random.randint(0, 1),
         ))
 
@@ -197,4 +204,5 @@ def resolve_battle(
         adjusted_scores=adjusted_scores,
         event_id=event.id if event is not None else None,
         seed=seed,
+        ability_matchups=matchups,
     )

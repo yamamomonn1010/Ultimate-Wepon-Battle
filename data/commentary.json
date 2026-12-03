@@ -19,6 +19,18 @@
     "直接攻撃に反射は相性抜群。{player}に分がある！",
     "相手は直接攻撃。{player}の反射がものを言う！"
   ],
+  "reflection_limited": [
+    "{player}の反射には条件か代償があり、相性だけでは有利といえない！"
+  ],
+  "counter_repeated": [
+    "相手の連続攻撃は、{player}の蓄積型能力にとって好相性だ！"
+  ],
+  "counter_heavy": [
+    "高威力の単発攻撃を相手にする{player}は、力を蓄えにくい相性だ！"
+  ],
+  "counter_passive": [
+    "相手の能力に攻撃の特徴がなく、{player}は力を蓄えにくい組み合わせだ。"
+  ],
   "ability_luck": [
     "{player}の特殊能力が幸運を引き寄せる！",
     "能力の運補正が{player}の追い風に！",
